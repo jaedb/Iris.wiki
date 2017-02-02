@@ -7,4 +7,5 @@ Iris runs as a plugin to [Mopidy](https://github.com/mopidy/mopidy), so make sur
 1. Run `pip install Mopidy-Iris`
 2. Start Mopidy `mopidy`
 3. Open your Mopidy URL (eg `http://localhost:6680`) and click _Iris_
-4. Welcome to Iris!
+4. For the best experience, login to Spotify in the _Settings_ page
+5. Welcome to Iris!
