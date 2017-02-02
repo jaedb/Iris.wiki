@@ -18,7 +18,7 @@ To develop Iris, you need to run it from a local directory that you can manage. 
 
 ### Test mode
 
-This is simply an alternative html file that uses the dev build files with logging capabilities. To access this, just replace `/#/?...` with `/test.html#?...`. For example `http://localhost:6680/iris/test.html#/?_k=juc7z5`.
+This is simply an alternative html file that uses the dev build files with logging capabilities. To access this, just replace `/#...` with `/test.html#...`. For example `http://localhost:6680/iris/test.html`.
 
 Have a look at `test.html`, and you will see the only difference is including `app.js` (instead of `app.min.js`) and `app.css` (instead of `app.min.css`). These unminified files are built by running `npm run dev`.
 
