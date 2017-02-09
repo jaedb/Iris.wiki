@@ -1,10 +1,10 @@
 ### Before your log an issue
 
+Is the issue isolated to Iris? For any issues with Mopidy configuration or the Mopidy server, log an issue on the [Mopidy repository](https://github.com/mopidy/mopidy/issues) instead.
+
 Check the current issues to make sure the issue you're experiencing is not already documented. It is also worth looking at closed issues to see if it has been recently addressed.
 
 Please take a moment to double- and triple-test the issue prior to submitting.
-
-Is the issue isolated to Iris? For any issues with Mopidy configuration or the Mopidy server, log an issue on the [Mopidy repository](https://github.com/mopidy/mopidy/issues) instead.
 
 ### Provide all relevant information
 
