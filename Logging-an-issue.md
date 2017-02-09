@@ -4,6 +4,8 @@ Check the current issues to make sure the issue you're experiencing is not alrea
 
 Please take a moment to double- and triple-test the issue prior to submitting.
 
+Is the issue isolated to Iris? For any issues with Mopidy configuration or the Mopidy server, log an issue on the [Mopidy repository](https://github.com/mopidy/mopidy/issues) instead.
+
 ### Provide all relevant information
 
 An issue with a poor description or no supporting examples is not going to be helpful. Instead, please provide:
