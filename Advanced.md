@@ -1,0 +1,35 @@
+## Advanced
+
+### Using SSL
+
+Mopidy (and thus it's extensions) does not natively support SSL (HTTPS and WSS). If you wish to run Mopidy over SSL, Mopidy developers recommend using a proxy to create a secure connection. You can find plenty of examples of running proxies on Linux environments. I've included an example of how you can achieve this using Apache2.
+
+This is my `/etc/apache2/sites-available/iris.conf` file:
+```
+<VirtualHost *:80>
+        # redirect non-https requests to https
+        RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+</VirtualHost>
+
+<VirtualHost *:443>
+        ServerName iris.mylocaldomain
+        DocumentRoot /var/www/iris/mopidy_iris/static/
+        <Directory /var/www/iris/mopidy_iris/static>
+                RewriteEngine on                
+                # rewrite images to mopidy server (instead of Apache server)
+                RewriteRule ^images/(.*)$ https://%{HTTP_HOST}:6680/images/$1 [NC,L]
+        </Directory>
+
+        RewriteEngine on
+        ProxyRequests off
+        ProxyPreserveHost on
+
+        # mopidy core websocket
+        ProxyPass /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
+        ProxyPassReverse /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
+
+        # pusher websocket
+        ProxyPass /iris/ws/ ws://127.0.0.1:6680/iris/ws/
+        ProxyPassReverse /iris/ws/ ws://127.0.0.1:6680/iris/ws/
+</VirtualHost>
+```
