@@ -27,16 +27,20 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         ProxyRequests off
         ProxyPreserveHost on
 
-        # mopidy core websocket
+        # core websocket
         ProxyPass /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
         ProxyPassReverse /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
 
-        # pusher websocket
+        # Local-Images
+        ProxyPass /images/ ws://127.0.0.1:6680/images/
+        ProxyPassReverse /images/ ws://127.0.0.1:6680/images/
+
+        # Iris websocket (Pusher)
         ProxyPass /iris/ws/ ws://127.0.0.1:6680/iris/ws/
         ProxyPassReverse /iris/ws/ ws://127.0.0.1:6680/iris/ws/
 
-        # mopidy images proxy
-        ProxyPass /images/ ws://127.0.0.1:6680/images/
-        ProxyPassReverse /images/ ws://127.0.0.1:6680/images/
+        # Iris HTTP endpoint
+        ProxyPass /iris/http/ http://127.0.0.1:6680/iris/http/
+        ProxyPassReverse /iris/http/ http://127.0.0.1:6680/iris/http/
 </VirtualHost>
 ```
