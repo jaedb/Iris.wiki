@@ -17,9 +17,6 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         <Directory /var/www/iris/mopidy_iris/static>
                 RewriteEngine on
 
-                # rewrite images to mopidy server (instead of Apache server)
-                RewriteRule ^images/(.*)$ https://%{HTTP_HOST}:6680/images/$1 [NC,L]
-
                 # rewite all requests at /iris/ (but NOT ./ws) to accommodate the
                 # ./mopidy/{extension} URL format
                 RewriteCond %{REQUEST_URI} !^/ws/
@@ -37,5 +34,9 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         # pusher websocket
         ProxyPass /iris/ws/ ws://127.0.0.1:6680/iris/ws/
         ProxyPassReverse /iris/ws/ ws://127.0.0.1:6680/iris/ws/
+
+        # mopidy images proxy
+        ProxyPass /images/ ws://127.0.0.1:6680/images/
+        ProxyPassReverse /images/ ws://127.0.0.1:6680/images/
 </VirtualHost>
 ```
