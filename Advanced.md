@@ -8,7 +8,7 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
 ```
 <VirtualHost *:80>
         # redirect non-https requests to https
-        RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+        RewriteRule ^(.*)$ http://%{HTTP_HOST}$1 [R=301,L]
 </VirtualHost>
 
 <VirtualHost *:443>
