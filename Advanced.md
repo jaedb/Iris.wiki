@@ -15,9 +15,15 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         ServerName iris.mylocaldomain
         DocumentRoot /var/www/iris/mopidy_iris/static/
         <Directory /var/www/iris/mopidy_iris/static>
-                RewriteEngine on                
+                RewriteEngine on
+
                 # rewrite images to mopidy server (instead of Apache server)
                 RewriteRule ^images/(.*)$ https://%{HTTP_HOST}:6680/images/$1 [NC,L]
+
+                # rewite all requests at /iris/ (but NOT ./ws) to accommodate the
+                # ./mopidy/{extension} URL format
+                RewriteCond %{REQUEST_URI} !^/ws/
+                RewriteRule ^iris/(.*)$ /$1 [L]
         </Directory>
 
         RewriteEngine on
