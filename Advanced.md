@@ -1,5 +1,3 @@
-## Advanced
-
 ### Using SSL
 
 Mopidy (and thus it's extensions) does not natively support SSL (HTTPS and WSS). If you wish to run Mopidy over SSL, Mopidy developers recommend using a proxy to create a secure connection. You can find plenty of examples of running proxies on Linux environments. I've included an example of how you can achieve this using Apache2.
