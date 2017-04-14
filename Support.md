@@ -1,4 +1,4 @@
-### Before your log an issue
+## Before your log an issue
 
 Is the issue isolated to Iris? For any issues with Mopidy configuration or the Mopidy server, log an issue on the [Mopidy repository](https://github.com/mopidy/mopidy/issues) instead.
 
