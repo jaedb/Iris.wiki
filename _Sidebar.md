@@ -1,7 +1,7 @@
 #### Getting started
-- [Features](Features)
-- [Install/upgrade](Installing-upgrading)
-- [Keyboard shortcuts](Keyboard-shortcuts)
+- [Features](Features#features)
+- [Installing](Getting-started#installing)
+- [Keyboard shortcuts](Features#keyboard-shortcuts)
 
 #### Support
 - [Before you lodge an issue](Support#before-you-log-an-issue)
