@@ -26,7 +26,7 @@ You can trace issues using Iris' debug tools, found under _Settings_ > _Debugger
 You can access the full Redux store (the data store for Iris) by typing `window._store.getState()` into your browser's developer console (ie Firebug).
 
 
-### Encryption (HTTPS/WSS)
+## Encryption (HTTPS/WSS)
 
 Mopidy (and thus it's extensions) does not natively support SSL (HTTPS and WSS). If you wish to run Mopidy over SSL, Mopidy developers recommend using a proxy to create a secure connection. You can find plenty of examples of running proxies on Linux environments.
 
