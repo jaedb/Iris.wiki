@@ -1,4 +1,3 @@
-### What is Iris?
 Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull together a variety of music sources and present them in an extremely functional and user-friendly experience. The primary music source (at this time) is Spotify, provided by the Mopidy-Spotify backend.
 
 ## Installing
@@ -19,11 +18,3 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 You can upgrade from Iris under _Settings_ > _Upgrade_. This is in beta, and you will need to restart Mopidy for the upgrade to complete. Alternatively run `sudo pip install --upgrade Mopidy-Iris`.
 
 If you're experiencing dependency issues, try installing without dependencies `sudo pip install --upgrade --no-deps Mopidy-Iris`.
-
-
-## Keyboard shortcuts
-There are a number of shortcuts available for common actions. This list will grow, but at the moment it's very basic.
-
-- `space` = toggle play/pause
-- `ctrl + /` = toggle fullscreen mode
-- `delete` = delete currently selected tracks
