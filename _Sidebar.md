@@ -1,5 +1,5 @@
 #### Getting started
-- [Features](Features#features)
+- [Features](Features)
 - [Installing](Getting-started#installing)
 - [Keyboard shortcuts](Features#keyboard-shortcuts)
 
