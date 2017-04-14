@@ -1,4 +1,3 @@
-## Features
 ### Search
 - Find Spotify tracks, artists, playlists and albums using the Spotify HTTP API
 - Search using Mopidy backends (eg Mopidy-GMusic)
