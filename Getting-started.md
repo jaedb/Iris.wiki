@@ -13,6 +13,12 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 4. For the best experience, login to Spotify in the _Settings_ page
 5. Welcome to Iris!
 
+### Configuration
+These values are defined in your `mopidy.conf` file (typically `~/.config/mopidy/mopidy.conf`).
+- `country` Spotify-based country code (defaults to `nz`)
+- `locale` Spotify-based locale code (defaults to `en_NZ`)
+- `authorization_url` URL to use as Spotify authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth2.php`)
+
 
 ## Upgrading
 You can upgrade from Iris under _Settings_ > _Upgrade_. This is in beta, and you will need to restart Mopidy for the upgrade to complete. Alternatively run `sudo pip install --upgrade Mopidy-Iris`.
