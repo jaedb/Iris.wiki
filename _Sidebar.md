@@ -5,6 +5,7 @@
 
 #### Support
 - [Before you lodge an issue](Support#before-you-log-an-issue)
+- [Spotify authorization](Spotify-Authorization)
 
 #### Advanced
 - [Encryption (HTTPS/WSS)](Advanced#encryption-httpswss)
