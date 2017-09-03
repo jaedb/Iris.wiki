@@ -18,6 +18,8 @@ To develop Iris, you need to run it from a local directory that you can manage. 
 ## Test mode
 The production build of Iris omits any useful console logging for obvious reasons. To help with debugging and development you can load non-minified code by using Iris in _Test Mode_. Enable _Test Mode_ under _Settings > Debug > Test mode_.
 
+Please note that you will need to refresh the window after enabling or disabling _Test Mode_ for the changes to take effect.
+
 
 ## Debugging
 You can trace issues using Iris' debug tools, found under _Settings_ > _Debugger_. To use these to their full capacity, you need to be running Iris in test mode (as above).
