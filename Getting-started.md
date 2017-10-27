@@ -7,11 +7,12 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 - [Mopidy-Local-SQLite](https://github.com/mopidy/mopidy-local-sqlite) (recommended)
 
 ### Installation
-1. Install Iris `sudo pip install Mopidy-Iris`
-2. Start Mopidy `mopidy`
-3. Open your Mopidy URL (eg `http://localhost:6680`) and click _Iris_
-4. For the best experience, login to Spotify in the _Settings_ page
-5. Welcome to Iris!
+#### To install using PIP
+1. Run `sudo pip install Mopidy-Iris`
+
+#### To install manually
+1. Pull code base `git clone git@github.com:jaedb/Iris.git`
+2. Install package `python setup.py install`
 
 ### Configuration
 These values are defined in your `mopidy.conf` file (typically `~/.config/mopidy/mopidy.conf`). They need to be set in the `[iris]` section.
