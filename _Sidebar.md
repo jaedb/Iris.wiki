@@ -11,3 +11,7 @@
 - [Encryption (HTTPS/WSS)](Advanced#encryption-httpswss)
 - [Developing](Advanced#setting-up-your-development-environment)
 - [Debugging](Advanced#debugging)
+
+### Terms and conditions
+- [Privacy policy](Terms-of-use#privacy-policy)
+- [Terms of use](Terms-of-use#terms-of-use)
