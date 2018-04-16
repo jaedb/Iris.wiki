@@ -14,9 +14,9 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 1. Pull code base `git clone git@github.com:jaedb/Iris.git`
 2. Install package `python setup.py install`
 
-#### To install using Iris
+#### To install using Iris (Beta)
 1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)
-2. Run `sudo echo mopidy  ALL=NOPASSWD:   {PATH_TO_IRIS_HERE}/mopidy_iris/system.sh | /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer
+2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python2.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 3. You can now upgrade using the *Upgrade* button under *Settings*
 
 ### Configuration
