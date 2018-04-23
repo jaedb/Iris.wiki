@@ -9,15 +9,12 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 ### Installation
 #### To install using PIP
 1. Run `sudo pip install Mopidy-Iris`
+2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python2.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 
 #### To install manually
 1. Pull code base `git clone git@github.com:jaedb/Iris.git`
 2. Install package `python setup.py install`
-
-#### To install using Iris (Beta)
-1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)
-2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python2.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
-3. You can now upgrade using the *Upgrade* button under *Settings*
+3. Run `sudo echo "mopidy  ALL=NOPASSWD:   XXX/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer, where XXX is your path to Iris (eg `/var/www/iris/`).
 
 ### Configuration
 Iris will work for most users out-of-the-box. You can customise some of the configuration settings if you wish.
@@ -32,6 +29,14 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 - `snapcast_port` Port to your Snapcast server (defaults to `1705`)
 
 ## Upgrading
-You can upgrade from Iris under _Settings_ > _Upgrade_. This is in beta, and you will need to restart Mopidy for the upgrade to complete. Alternatively run `sudo pip install --upgrade Mopidy-Iris`.
+
+#### To upgrade within Iris (Beta)
+1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)
+2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python2.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file. **You may have already done this during installation**.
+3. You can now upgrade using the *Upgrade* button under *Settings*
+
+### Upgrade using PIP
+1. Run `sudo pip install --upgrade Mopidy-Iris`.
+2. Restart Mopidy
 
 If you're experiencing dependency issues, try installing without dependencies `sudo pip install --upgrade --no-deps Mopidy-Iris`.
