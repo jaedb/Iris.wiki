@@ -28,6 +28,11 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 - `snapcast_host` Hostname to your Snapcast server (defaults to `localhost`)
 - `snapcast_port` Port to your Snapcast server (defaults to `1705`)
 
+## Running
+
+1. Start the Mopidy server: `service mopidy start` (or `mopidy` if you haven't setup [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)).
+2. Open your browser at `http://localhost:6680/iris/` (or `http://hostname:6680/iris/`, where `hostname` is your server's hostname or IP address).
+
 ## Upgrading
 
 #### To upgrade within Iris (Beta)
