@@ -32,21 +32,28 @@ If you ever get stuck with a corrupt environment you can reset your `localStorag
 
 ## Encryption (HTTPS/WSS)
 
-Mopidy (and thus it's extensions) does not natively support SSL (HTTPS and WSS). If you wish to run Mopidy over SSL, Mopidy developers recommend using a proxy to create a secure connection. You can find plenty of examples of running proxies on Linux environments.
+Mopidy (and thus it's extensions) does not natively support SSL (HTTPS and WSS). If you wish to run Mopidy over SSL, Mopidy developers recommend using a proxy to create a secure connection. I have included example setups for both Apache2 and nginx below.
 
-I've included an example of how you might achieve this using Apache2 (you will need to `sudo a2enmod proxy_wstunnel`). In this example, I have changed my _Settings_ > _Mopidy_ > _Port_ to `443` to reflect my proxy port.
+### Apache
 
-This is my `/etc/apache2/sites-available/iris.conf` file:
+You will need to enable the wstunnel module on Apache (`sudo a2enmod proxy_wstunnel`) to proxy websocket connections.
+
 ```
 <VirtualHost *:80>
-        # redirect non-https requests to https
+        # Leave empty (or "*") to listen to all domains
+        ServerName iris.mylocaldomain
+
+        # Redirect non-https requests to https
         RewriteRule ^(.*)$ http://%{HTTP_HOST}$1 [R=301,L]
 </VirtualHost>
 
 <VirtualHost *:443>
+        # Leave empty (or "*") to listen to all domains
         ServerName iris.mylocaldomain
-        DocumentRoot /var/www/iris/mopidy_iris/static/
-        <Directory /var/www/iris/mopidy_iris/static>
+
+        # Optional: set this to wherever Iris is installed (depends on your setup)
+        DocumentRoot /usr/local/lib/python2.7/dist-packages/mopidy_iris/static/
+        <Directory /usr/local/lib/python2.7/dist-packages/mopidy_iris/static>
                 RewriteEngine on
 
                 # rewite all requests at /iris/ (but NOT ./ws) to accommodate the
@@ -59,7 +66,7 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         ProxyRequests off
         ProxyPreserveHost on
 
-        # core websocket
+        # Mopidy websocket
         ProxyPass /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
         ProxyPassReverse /mopidy/ws/ ws://127.0.0.1:6680/mopidy/ws/
 
@@ -75,4 +82,62 @@ This is my `/etc/apache2/sites-available/iris.conf` file:
         ProxyPass /iris/http/ http://127.0.0.1:6680/iris/http/
         ProxyPassReverse /iris/http/ http://127.0.0.1:6680/iris/http/
 </VirtualHost>
+```
+
+### nginx
+
+Thanks to @erikcvisser for the following example to get you started.
+
+```
+server {
+        listen       80;
+
+        # Set to "_" to listen to all domains
+        server_name  iris.mylocaldomain;
+
+        return 301 https://$host$request_uri;
+}
+
+server {
+        listen 443 ssl;
+
+        # Set to "_" to listen to all domains
+        server_name  iris.mylocaldomain;
+
+        # Update the following to reflect your certificate and key location
+        ssl on;
+        ssl_certificate <location of your certificate>;
+        ssl_certificate_key <location of your certificate's key>;
+        ssl_prefer_server_ciphers on;
+
+        location / {
+                proxy_pass         http://127.0.0.1:6680/iris/;
+                proxy_redirect     off;
+                proxy_set_header   Host             $host;
+                proxy_set_header   X-Real-IP        $remote_addr;
+                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+                proxy_set_header   Upgrade $http_upgrade;
+                proxy_set_header   Connection "upgrade";
+        }
+
+        location /mopidy/ {
+                proxy_pass         http://127.0.0.1:6680;
+                proxy_redirect     off;
+                proxy_set_header   Host             $host;
+                proxy_set_header   X-Real-IP        $remote_addr;
+                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+                proxy_set_header   Upgrade $http_upgrade;
+                proxy_set_header   Connection "upgrade";
+        }
+
+        location /iris/ {
+                proxy_pass         http://127.0.0.1:6680/iris/;
+                proxy_redirect     off;
+                proxy_set_header   Host             $host;
+                proxy_set_header   X-Real-IP        $remote_addr;
+                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+                proxy_set_header   Upgrade $http_upgrade;
+                proxy_set_header   Connection "upgrade";
+        }
+}
 ```
