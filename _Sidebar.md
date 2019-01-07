@@ -8,7 +8,9 @@
 - [Spotify authorization](Spotify-Authorization)
 
 #### Advanced
-- [Encryption (HTTPS/WSS)](Advanced#encryption-httpswss)
+- [Encryption](Advanced#encryption-httpswss)
+  - [Apache](Advanced#apache)
+  - [nginx](Advanced#nginx)
 - [Developing](Advanced#setting-up-your-development-environment)
 - [Debugging](Advanced#debugging)
 
