@@ -1,6 +1,11 @@
 Iris is a javascript application built with [React](https://facebook.github.io/react/) and [Redux](http://redux.js.org/docs/introduction/). Iris is open-source software and you are welcome to experiment with it, however you must credit the author (James Barnsley, [@jaedb](https://github.com/jaedb)) and **never charge for it's use**.
 
 
+## Commands
+Iris lets you build a library of commands so you can send arbitrary HTTP requests to other services (local and remote). This is handy for integrating with IR blasters, networked amplifiers and IoT services like <a href="https://ifttt.com" target="_blank">IFTTT</a>.
+
+To manage these commands, load them up under _Settings > Commands_. Please note that these commands are stored on the Mopidy server in a plain text file, so all users of your Mopidy server will be able to view, edit and run them.
+
 
 ## Development
 
