@@ -22,13 +22,15 @@
 There are a number of shortcuts available for common actions. This list will grow, but for now it is very basic.
 
 - `space` = toggle play/pause
-- `ctrl + left arrow` = previous track
-- `ctrl + right arrow` = next track
-- `ctrl + shift + left arrow` = back 30 seconds
-- `ctrl + shift + left arrow` = forward 30 seconds
-- `ctrl + up arrow` = volume down
-- `ctrl + down arrow` = volume up
-- `ctrl + shift + up arrow` = max volume
-- `ctrl + shift + down arrow` = mute
-- `ctrl + shift + f` = toggle fullscreen mode
-- `delete` = delete currently selected tracks
+- `s` = search
+- `p` = previous track
+- `n` = next track
+- `r` = rewind 30 seconds
+- `f` = fast-forward 30 seconds
+- `l` = louder volume
+- `q` = quieter volume
+- `m` = mute
+- `k` = kiosk (full-screen) mode
+- `d` = delete currently selected tracks
+- `,` = navigate to previous page
+- `.` = navigate to next page
