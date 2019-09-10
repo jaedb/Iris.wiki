@@ -91,14 +91,14 @@ You will need to enable the wstunnel module on Apache (`sudo a2enmod proxy_wstun
 
 ### nginx
 
-Thanks to @erikcvisser for the following example to get you started.
+Thanks to @erikcvisser and @BrainStone for the following example to get you started.
 
 ```
 server {
-        listen       80;
+        listen 80;
 
         # Set to "_" to listen to all domains
-        server_name  iris.mylocaldomain;
+        server_name  mopidy.localdomain;
 
         return 301 https://$host$request_uri;
 }
@@ -107,42 +107,24 @@ server {
         listen 443 ssl;
 
         # Set to "_" to listen to all domains
-        server_name  iris.mylocaldomain;
+        server_name  mopidy.localdomain;
 
         # Update the following to reflect your certificate and key location
         ssl on;
-        ssl_certificate <location of your certificate>;
-        ssl_certificate_key <location of your certificate's key>;
+        ssl_certificate <path to certificate>;
+        ssl_certificate_key <path to certificate key>;
         ssl_prefer_server_ciphers on;
 
+        proxy_http_version 1.1;
+        proxy_read_timeout 600s;
+        location = / {
+                return 301 /iris/;
+        }
+
         location / {
-                proxy_pass         http://127.0.0.1:6680/iris/;
-                proxy_redirect     off;
-                proxy_set_header   Host             $host;
-                proxy_set_header   X-Real-IP        $remote_addr;
-                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-                proxy_set_header   Upgrade $http_upgrade;
-                proxy_set_header   Connection "upgrade";
-        }
-
-        location /mopidy/ {
-                proxy_pass         http://127.0.0.1:6680;
-                proxy_redirect     off;
-                proxy_set_header   Host             $host;
-                proxy_set_header   X-Real-IP        $remote_addr;
-                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-                proxy_set_header   Upgrade $http_upgrade;
-                proxy_set_header   Connection "upgrade";
-        }
-
-        location /iris/ {
-                proxy_pass         http://127.0.0.1:6680/iris/;
-                proxy_redirect     off;
-                proxy_set_header   Host             $host;
-                proxy_set_header   X-Real-IP        $remote_addr;
-                proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-                proxy_set_header   Upgrade $http_upgrade;
-                proxy_set_header   Connection "upgrade";
+                proxy_pass http://127.0.0.1:6680/;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection $http_connection;
         }
 }
 ```
