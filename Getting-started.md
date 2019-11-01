@@ -29,7 +29,8 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 - `country` Spotify-based country code (defaults to `nz`)
 - `locale` Spotify-based locale code (defaults to `en_NZ`)
 - `spotify_authorization_url` URL to use as Spotify authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_spotify.php`)
-- `lastfm_authorization_url ` URL to use as LastFM authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_lastfm.php`)
+- `lastfm_authorization_url` URL to use as LastFM authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_lastfm.php`)
+- `data_dir` path to Iris-specific data (defaults to `$XDG_DATA_DIR/iris`). Useful for Docker containers and exporting your commands.
 
 ## Running
 
