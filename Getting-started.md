@@ -30,9 +30,6 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 - `locale` Spotify-based locale code (defaults to `en_NZ`)
 - `spotify_authorization_url` URL to use as Spotify authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_spotify.php`)
 - `lastfm_authorization_url ` URL to use as LastFM authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_lastfm.php`)
-- `snapcast_enabled` (defaults to `false`)
-- `snapcast_host` Hostname to your Snapcast server (defaults to `localhost`)
-- `snapcast_port` Port to your Snapcast server (defaults to `1705`)
 
 ## Running
 
