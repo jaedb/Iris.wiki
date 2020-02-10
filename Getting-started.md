@@ -37,15 +37,17 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 1. Start the Mopidy server: `service mopidy start` (or `mopidy` if you haven't setup [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)).
 2. Open your browser at `http://localhost:6680/iris/` (or `http://hostname:6680/iris/`, where `hostname` is your server's hostname or IP address).
 
+_Tip: you can build a shareable link to pre-populate the Initial Setup step by appending your host and port values to the url. For example: https://my-iris-proxy/iris/initial-setup?host=my-other-iris-proxy&port=1234_
+
 ## Upgrading
 
 #### To upgrade within Iris (Beta)
 1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)
-2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python2.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file. **You may have already done this during installation**.
-3. You can now upgrade using the *Upgrade* button under *Settings*
+2. If you haven't already, run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
+3. You can now upgrade using the *Upgrade* button under *Settings*. Mopidy will restart after upgrade is complete.
 
 ### Upgrade using PIP
-1. Run `sudo pip install --upgrade Mopidy-Iris`.
+1. Run `python3 -m pip install --upgrade Mopidy-Iris`.
 2. Restart Mopidy
 
 If you're experiencing dependency issues, try installing without dependencies `sudo pip install --upgrade --no-deps Mopidy-Iris`.
