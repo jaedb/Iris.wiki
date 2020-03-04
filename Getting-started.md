@@ -8,7 +8,7 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 
 ### Installation
 #### To install using PIP
-1. Run `sudo python3 -m pip install Mopidy-Iris` (or `python3 -m pip install Mopidy-Iris` if you are *not* [running Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)).
+1. Run `sudo python3 -m pip install Mopidy-Iris`.
 2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 
 #### To install manually
@@ -42,7 +42,7 @@ _Tip: you can build a shareable link to pre-populate the Initial Setup step by a
 ## Upgrading
 
 #### To upgrade within Iris (Beta)
-1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)
+1. Ensure you're [running Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)
 2. If you haven't already, run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 3. You can now upgrade using the *Upgrade* button under *Settings*. Mopidy will restart after upgrade is complete.
 
@@ -50,4 +50,6 @@ _Tip: you can build a shareable link to pre-populate the Initial Setup step by a
 1. Run `sudo python3 -m pip install --upgrade Mopidy-Iris`.
 2. Restart Mopidy
 
-If you're experiencing dependency issues, try installing without dependencies `python3 -m pip install --upgrade --no-deps Mopidy-Iris`.
+If you're experiencing dependency issues, try installing without dependencies `sudo python3 -m pip install --upgrade --no-deps Mopidy-Iris`.
+
+Note: if you are *not* [running Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/) then you can omit `sudo` from `python -m pip...` commands.
