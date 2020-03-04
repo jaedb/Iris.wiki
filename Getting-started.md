@@ -1,19 +1,19 @@
-Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull together a variety of music sources and present them in an extremely functional and user-friendly experience. The primary music source (at this time) is Spotify, provided by the Mopidy-Spotify backend.
+Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull together a variety of music sources and present them in an extremely functional and user-friendly experience. All of your Mopidy extensions are accessible with Iris.
 
 ## Installing
 ### Requirements
 - [Mopidy](https://docs.mopidy.com/en/latest/installation/)
-- [Mopidy-Spotify](https://github.com/mopidy/mopidy-spotify)
-- [Mopidy-Local-SQLite](https://github.com/mopidy/mopidy-local-sqlite) (recommended)
+- [Mopidy-Spotify](https://github.com/mopidy/mopidy-spotify) (recommended, not required)
+- [Mopidy-Local](https://github.com/mopidy/mopidy-local) (recommended, not required)
 
 ### Installation
 #### To install using PIP
-1. Run `python3 -m pip install Mopidy-Iris`
+1. Run `sudo python3 -m pip install Mopidy-Iris` (or `python3 -m pip install Mopidy-Iris` if you are *not* [running Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)).
 2. Run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 
 #### To install manually
 1. Pull code base `git clone git@github.com:jaedb/Iris.git`
-2. Install package `python3 setup.py install`
+2. Install package `sudo python3 setup.py install`
 3. Run `sudo echo "mopidy  ALL=NOPASSWD:   XXX/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer, where XXX is your path to Iris (eg `/var/www/iris/`).
 
 #### To install using Docker
@@ -25,7 +25,7 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 ### Configuration
 Iris will work for most users out-of-the-box. You can customise some of the configuration settings if you wish.
 
-These **optional** values are defined in your `mopidy.conf` file (typically `~/.config/mopidy/mopidy.conf`). They can be set in the `[iris]` section.
+These **optional** values are defined in your `mopidy.conf` file. They can be set in the `[iris]` section. Read the [documentation](https://docs.mopidy.com/en/latest/config/) for more information about configuring your setup.
 - `country` Spotify-based country code (defaults to `nz`)
 - `locale` Spotify-based locale code (defaults to `en_NZ`)
 - `spotify_authorization_url` URL to use as Spotify authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_spotify.php`)
@@ -34,7 +34,7 @@ These **optional** values are defined in your `mopidy.conf` file (typically `~/.
 
 ## Running
 
-1. Start the Mopidy server: `service mopidy start` (or `mopidy` if you haven't setup [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)).
+1. Start the Mopidy server: `service mopidy start` (or `mopidy` if you are *not* [running Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)).
 2. Open your browser at `http://localhost:6680/iris/` (or `http://hostname:6680/iris/`, where `hostname` is your server's hostname or IP address).
 
 _Tip: you can build a shareable link to pre-populate the Initial Setup step by appending your host and port values to the url. For example: https://my-iris-proxy/iris/initial-setup?host=my-other-iris-proxy&port=1234_
@@ -42,12 +42,12 @@ _Tip: you can build a shareable link to pre-populate the Initial Setup step by a
 ## Upgrading
 
 #### To upgrade within Iris (Beta)
-1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/service/)
+1. Ensure you're running [Mopidy as a service](https://docs.mopidy.com/en/latest/running/service/)
 2. If you haven't already, run `sudo echo "mopidy  ALL=NOPASSWD:   /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers` to allow mopidy user sudo permission to run the Iris installer. If you've customised your install location, make sure you change the path to Iris' `system.sh` file.
 3. You can now upgrade using the *Upgrade* button under *Settings*. Mopidy will restart after upgrade is complete.
 
 ### Upgrade using PIP
-1. Run `python3 -m pip install --upgrade Mopidy-Iris`.
+1. Run `sudo python3 -m pip install --upgrade Mopidy-Iris`.
 2. Restart Mopidy
 
 If you're experiencing dependency issues, try installing without dependencies `python3 -m pip install --upgrade --no-deps Mopidy-Iris`.
