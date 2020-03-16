@@ -13,7 +13,7 @@
 - [Encryption](Advanced#encryption-httpswss)
   - [Apache](Advanced#apache)
   - [nginx](Advanced#nginx)
-- [Developing](Advanced#setting-up-your-development-environment)
+- [Developing](Advanced#development)
 - [Debugging](Advanced#debugging)
 
 ### Terms and conditions
