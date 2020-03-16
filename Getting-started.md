@@ -25,12 +25,26 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 ### Configuration
 Iris will work for most users out-of-the-box. You can customise some of the configuration settings if you wish.
 
-These **optional** values are defined in your `mopidy.conf` file. They can be set in the `[iris]` section. Read the [documentation](https://docs.mopidy.com/en/latest/config/) for more information about configuring your setup.
-- `country` Spotify-based country code (defaults to `nz`)
-- `locale` Spotify-based locale code (defaults to `en_NZ`)
-- `spotify_authorization_url` URL to use as Spotify authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_spotify.php`)
-- `lastfm_authorization_url` URL to use as LastFM authentication proxy (defaults to `https://jamesbarnsley.co.nz/auth_lastfm.php`)
-- `data_dir` path to Iris-specific data (defaults to `$XDG_DATA_DIR/iris`). Useful for Docker containers and exporting your commands.
+These **optional** values are defined in your `mopidy.conf` file. They can be set in the `[iris]` section. 
+- `country`
+  - Spotify-based country code
+  - Defaults to `nz`
+- `locale`
+  - Spotify-based locale code
+  - Defaults to `en_NZ`
+- `spotify_authorization_url` 
+  - The URL to use as Spotify OAuth gateway. This is only used when you authenticate Iris with Spotify.
+  - If you wish to configure and host your own gateway script see the example [`auth_spotify.php`](https://github.com/jaedb/Iris/blob/master/build_tools/auth_spotify.php) script.
+  - Defaults to `https://jamesbarnsley.co.nz/auth_spotify.php`
+- `lastfm_authorization_url`
+  - The URL to use as LastFM OAuth gateway. This is only used when you authenticate Iris with LastFM.
+  - If you wish to configure and host your own gateway script see the example [`auth_lastfm.php`](https://github.com/jaedb/Iris/blob/master/build_tools/auth_lastfm.php) script.
+  - Defaults to `https://jamesbarnsley.co.nz/auth_lastfm.php`
+- `data_dir`
+  - Path to Iris-specific data. Useful for Docker containers and exporting your commands.
+  - Defaults to `$XDG_DATA_DIR/iris`
+
+Read the [Mopidy documentation](https://docs.mopidy.com/en/latest/config/) for more information about configuring your Mopidy setup.
 
 ## Running
 
