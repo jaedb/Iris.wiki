@@ -1,5 +1,6 @@
 #### Getting started
 - [Installing](Getting-started#installing)
+- [Configuration](Getting-started#configuration)
 - [Features](Features)
 - [Keyboard shortcuts](Features#keyboard-shortcuts)
 
