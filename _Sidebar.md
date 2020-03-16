@@ -9,7 +9,6 @@
 - [Spotify authorization](Spotify-Authorization)
 
 #### Advanced
-- [Docker](Docker)
 - [Commands](Advanced#commands)
 - [Encryption](Advanced#encryption-httpswss)
   - [Apache](Advanced#apache)
