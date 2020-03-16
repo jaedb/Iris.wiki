@@ -21,6 +21,23 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 2. Create `./docker-compose.yml` ([sample](https://github.com/jaedb/Iris/blob/master/docker-compose.example.yml)) and update as required.
 3. Create file `./docker/mopidy.conf` ([sample](https://github.com/jaedb/Iris/blob/master/docker/mopidy.example.conf)) and update as required
 4. Run `docker-compose up`
+5. If you're running Docker on a Mac using pulseaudio
+   - Follow [these instructions](https://stackoverflow.com/questions/40136606/how-to-expose-audio-from-docker-container-to-a-mac) to install Pulseaudio
+   - Edit `docker-composer.yaml` to include:
+```
+mopidy:
+  environment:
+    - PULSE_SERVER=docker.for.mac.localhost
+  volumes:
+    - ~/.config/pulse:/home/pulseaudio/.config/pulse
+```
+   - Edit `mopidy.conf` to include:
+```
+[audio]
+output = pulsesink server=docker.for.mac.localhost
+# Or use the following for both pulseaudio AND snapcast
+#output = tee name=t t. ! queue ! pulsesink server=docker.for.mac.localhost t. ! audioresample ! audioconvert ! audio/x-raw,rate=48000,channels=2,format=S16LE ! wavenc ! filesink location=/tmp/snapfifo
+```
 
 ### Configuration
 Iris will work for most users out-of-the-box. You can customise some of the configuration settings if you wish.
