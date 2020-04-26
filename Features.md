@@ -19,18 +19,19 @@
 
 
 ## Keyboard shortcuts
-There are a number of shortcuts available for common actions. This list will grow, but for now it is very basic.
+There are a number of shortcuts available for common actions. These are designed to be similar to the [NCMPCPP](https://wiki.archlinux.org/index.php/Ncmpcpp) shortcuts for a consistent shortcut experience.
 
-- `space` = toggle play/pause
-- `s` = search
-- `p` = previous track
-- `n` = next track
-- `r` = rewind 30 seconds
-- `f` = fast-forward 30 seconds
-- `l` = louder volume
-- `q` = quieter volume
-- `m` = mute
-- `k` = kiosk (full-screen) mode
-- `d` = delete currently selected tracks
-- `,` = navigate to previous page
-- `.` = navigate to next page
+- `space` or `p` = toggle play/pause
+- `s` = Stop
+- `,` = previous track
+- `.` = next track
+- `b` = Seek backwards 30 seconds
+- `f` = Seek forwards 30 seconds
+- `=` or `+` = Volume up to 5%
+- `-` = Volume down by 5%
+- `0` = Mute
+- `enter` = Play currently selected tracks
+- `delete` = Remove currently selected tracks
+- `1` = Now playing
+- `2` = Search (input field will be auto-selected)
+- `3` = Kiosk mode
