@@ -122,7 +122,7 @@ server {
         }
 
         location / {
-                proxy_pass http://127.0.0.1:6680/;
+                proxy_pass http://127.0.0.1:6680;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection $http_connection;
         }
