@@ -16,6 +16,10 @@
 - [Developing](Advanced#development)
 - [Debugging](Advanced#debugging)
 
+### Contributing
+- [Translations](Contributing#translations)
+- [Features and bugs](Contributing#bugfixes-and-improvements)
+
 ### Terms and conditions
 - [Privacy policy](Terms-of-use#privacy-policy)
 - [Terms of use](Terms-of-use#terms-of-use)
