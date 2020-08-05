@@ -2,10 +2,10 @@
 
 If you are willing and able to provide a translation, please follow the following instructions (where CODE is the language code that you're translating for, eg 'en'):
 1. Fork this repository
-2. Branch off `develop` (ie `git checkout develop && git pull origin develop && git checkout -b feature/language-CODE`)
+2. Branch off `master` (ie `git checkout master && git pull origin master && git checkout -b feature/language-CODE`)
 3. Copy `src/js/locale/en.yaml` to `src/js/locale/CODE.yaml`
 4. Work through the file, translating as you go. The YAML file structure loosely reflects where you would encounter the phrases in the interface. Do not change any text between `${}`, eg `${number}`.
-5. Create a pull request (merging back into the `develop` branch) with your completed translation.
+5. Create a pull request with your completed translation.
 
 Please be mindful that translations require maintenance and regular updating as Iris itself evolves. If you are going to contribute a new translation, please make sure you will be available to provide translation updates in the future.
 
