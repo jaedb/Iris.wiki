@@ -1,14 +1,14 @@
-#### Getting started
+### Getting started
 - [Installing](Getting-started#installing)
 - [Configuration](Getting-started#configuration)
 - [Features](Features)
 - [Keyboard shortcuts](Features#keyboard-shortcuts)
 
-#### Support
+### Support
 - [Before you lodge an issue](Support#before-you-log-an-issue)
 - [Spotify authorization](Spotify-Authorization)
 
-#### Advanced
+### Advanced
 - [Commands](Advanced#commands)
 - [Encryption](Advanced#encryption-httpswss)
   - [Apache](Advanced#apache)
