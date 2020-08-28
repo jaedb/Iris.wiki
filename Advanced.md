@@ -128,3 +128,16 @@ server {
         }
 }
 ```
+
+
+## Preconfiguration
+
+You can use query params in the URL to pre-populated Iris configuration values into the browser's local storage. This can be useful when sharing a link that you want to pre-configure certain parts of Iris.
+
+Examples:
+
+* Skip the `initial-setup` screen: `/iris/?ui={"initial_setup_complete":true}`
+* Set the username: `/iris?pusher={"username": "MyUserNameHere"}`
+* Enable `snapcast`: `/iris/?snapcast={"enabled":true,"host":"my-host.com","port":"443"}`
+
+This may also be used to enable Spotify, by passing `?spotify={...}` with the valid token data. However, please be aware that this means you will be sharing a single login between sessions. Anybody with the pre-configured URL will be able to use the Spotify account in Iris. If the original user (who created the Spotify session) logs out, the token will **continue to work** for other users who access the page (the logout action does not invalidate the token for other users).
