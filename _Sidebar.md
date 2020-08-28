@@ -10,6 +10,7 @@
 
 ### Advanced
 - [Commands](Advanced#commands)
+- [Preconfiguration](Advanced#preconfiguring)
 - [Encryption](Advanced#encryption-httpswss)
   - [Apache](Advanced#apache)
   - [nginx](Advanced#nginx)
