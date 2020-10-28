@@ -9,6 +9,7 @@
 ### Your library
 - Using Spotify's _Your Music_, manage your artists, albums, tracks and playlists
 - Browse new music with Spotify's recommendation engine and your profile history
+- Local storage (using [LocalForage](https://github.com/localForage/localForage)) for a snappy and user-friendly UI
 
 ### Intuitive user experience
 - Drag-and-drop tracks (albums, playlists and artists coming soon)
