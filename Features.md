@@ -15,7 +15,7 @@
 - Context menus on tracks (again, other assets coming soon)
 
 ### Push notifications
-- _Pusher_ server that allows client-to-client communication and notifications
+- _Pusher_ server that allows client-to-client communication and notifications. Note: this is **not** the [Pusher](https://pusher.com/) service.
 
 
 ## Keyboard shortcuts
