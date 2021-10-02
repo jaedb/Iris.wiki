@@ -60,6 +60,15 @@ These **optional** values are defined in your `mopidy.conf` file. They can be se
 - `data_dir`
   - Path to Iris-specific data. Useful for Docker containers and exporting your commands.
   - Defaults to `$XDG_DATA_DIR/iris`
+- `snapcast_enabled`
+  - Enable Snapcast configuration section
+  - Defaults to `true`
+- `snapcast_host`
+  - Hostname/IP of the Snapcast server
+  - Defaults to `localhost`
+- `snapcast_port`
+  - Port of the Snapcast control interface
+  - Defaults to `1780`
 
 Read the [Mopidy documentation](https://docs.mopidy.com/en/latest/config/) for more information about configuring your Mopidy setup.
 
