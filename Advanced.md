@@ -91,14 +91,14 @@ You will need to enable the wstunnel module on Apache (`sudo a2enmod proxy_wstun
 
 ### nginx
 
-Thanks to @erikcvisser and @BrainStone for the following example to get you started.
+Thanks to @erikcvisser, @BrainStone, @Sieboldianus and @diabl0w for the following examples to get you started.
 
 ```
 server {
         listen 80;
 
         # Set to "_" to listen to all domains
-        server_name  mopidy.localdomain;
+        server_name  MOPIDY_DOMAIN_NAME_HERE;
 
         return 301 https://$host$request_uri;
 }
@@ -107,12 +107,12 @@ server {
         listen 443 ssl;
 
         # Set to "_" to listen to all domains
-        server_name  mopidy.localdomain;
+        server_name  MOPIDY_DOMAIN_NAME_HERE;
 
         # Update the following to reflect your certificate and key location
         ssl on;
-        ssl_certificate <path to certificate>;
-        ssl_certificate_key <path to certificate key>;
+        ssl_certificate PATH_TO_CERTICICATE_HERE;
+        ssl_certificate_key PATH_TO_CERTICICATE_KEY_HERE;
         ssl_prefer_server_ciphers on;
 
         proxy_http_version 1.1;
@@ -122,10 +122,29 @@ server {
         }
 
         location / {
-                proxy_pass http://127.0.0.1:6680;
+                proxy_pass http://MOPIDY_SERVER_IP_HERE:6680;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection $http_connection;
         }
+}
+server {
+    listen 1780 ssl;
+
+    server_name SNAPCAST_DOMAIN_NAME_HERE;
+
+    location / {
+        proxy_pass http://SNAPCAST_IP_HERE:1780;
+        proxy_set_header X-Real-IP $remote_addr; 
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Port $server_port;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $host;
+
+        # WebSocket support (nginx 1.4)
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
 }
 ```
 
