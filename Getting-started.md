@@ -69,6 +69,9 @@ These **optional** values are defined in your `mopidy.conf` file. They can be se
 - `snapcast_port`
   - Port of the Snapcast control interface
   - Defaults to `1780`
+- `snapcast_stream`
+  - Name of this Mopidy instance Snapcast stream for Iris to send track metadata to. This should match your stream definition in `snapserver.conf` (eg where `Default` in `pipe:///tmp/snapfifo?name=Default&sampleformat=48000:16:2&control_url=https://iris.local:443`)
+  - Defaults to `Default`
 
 Read the [Mopidy documentation](https://docs.mopidy.com/en/latest/config/) for more information about configuring your Mopidy setup.
 
