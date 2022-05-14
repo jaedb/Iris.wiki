@@ -153,7 +153,19 @@ server {
 
 You can use query params in the URL to pre-populated Iris configuration values into the browser's local storage. This can be useful when sharing a link that you want to pre-configure certain parts of Iris.
 
-Examples:
+**Proceed at your own risk**: This pre-seeds the Iris application state. You need to know what you're doing before you share preconfigured links.
+
+If you manage to break your state configuration, you can reset this by running `localState.clear()` in your browser's developer tools.
+
+
+### Options
+
+To start exploring possible configuration options, refer to the `initialState` section of [src/store/index.js](https://github.com/jaedb/Iris/blob/1158b463ee458dfd6fd78fc5925b0dac127df29a/src/js/store/index.js#L27-L116)
+
+You can also inspect Iris' current application state (in [test mode](https://github.com/jaedb/Iris/wiki/Advanced#test-mode)) by opening your developer tools and entering `window._store.getState()`
+
+
+### Examples
 
 * Skip the `initial-setup` screen: `/iris/?ui={"initial_setup_complete":true}`
 * Set the username: `/iris?pusher={"username": "MyUserNameHere"}`
