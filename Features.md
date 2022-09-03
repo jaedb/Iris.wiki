@@ -19,20 +19,9 @@
 - _Pusher_ server that allows client-to-client communication and notifications. Note: this is **not** the [Pusher](https://pusher.com/) service.
 
 
-## Keyboard shortcuts
+### Keyboard shortcuts
 There are a number of shortcuts available for common actions. These are designed to be similar to the [NCMPCPP](https://wiki.archlinux.org/index.php/Ncmpcpp) shortcuts for a consistent shortcut experience.
 
-- `space` or `p` = toggle play/pause
-- `s` = Stop
-- `,` = previous track
-- `.` = next track
-- `b` = Seek backwards 30 seconds
-- `f` = Seek forwards 30 seconds
-- `=` or `+` = Volume up to 5%
-- `-` = Volume down by 5%
-- `0` = Mute
-- `enter` = Play currently selected tracks
-- `delete` = Remove currently selected tracks
-- `1` = Now playing
-- `2` = Search (input field will be auto-selected)
-- `3` = Kiosk mode
+Please refer to the in-app keyboard shortcuts info panel (hit the `i` key when in the Iris interface):
+
+<img width="500" alt="image" src="https://user-images.githubusercontent.com/1711444/188287397-cd2674cc-37e1-4f01-a8f9-b187d2524514.png">
