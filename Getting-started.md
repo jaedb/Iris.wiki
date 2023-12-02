@@ -20,7 +20,7 @@ Iris is a frontend for the Mopidy music server. The purpose of Iris is to pull t
 1. Create an empty directory `iris` and refer to this repository for sample files.
 2. Create `docker-compose.yml` ([sample](https://github.com/jaedb/Iris/blob/master/docker-compose.example.yml)) and update as required.
 3. Create file `docker/mopidy.conf` ([sample](https://github.com/jaedb/Iris/blob/master/docker/mopidy.example.conf)) and update as required
-4. Run `docker-compose up`
+4. Run `docker compose up`
 5. If you're running Docker on a Mac using pulseaudio
    - Follow [these instructions](https://stackoverflow.com/questions/40136606/how-to-expose-audio-from-docker-container-to-a-mac) to install Pulseaudio
    - Edit `docker-composer.yaml` to include:
