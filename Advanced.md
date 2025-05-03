@@ -110,7 +110,6 @@ server {
         server_name  MOPIDY_DOMAIN_NAME_HERE;
 
         # Update the following to reflect your certificate and key location
-        ssl on;
         ssl_certificate PATH_TO_CERTICICATE_HERE;
         ssl_certificate_key PATH_TO_CERTICICATE_KEY_HERE;
         ssl_prefer_server_ciphers on;
@@ -124,7 +123,8 @@ server {
         location / {
                 proxy_pass http://MOPIDY_SERVER_IP_HERE:6680;
                 proxy_set_header Upgrade $http_upgrade;
-                proxy_set_header Connection $http_connection;
+                proxy_set_header Connection "upgrade";
+                proxy_set_header Host $http_host;
         }
 }
 server {
