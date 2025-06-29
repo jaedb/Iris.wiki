@@ -13,9 +13,9 @@ To develop Iris, you need to run it from a local directory that you can manage. 
 
 1. Remove previous installations of Iris (eg `pip uninstall Mopidy-Iris`)
 2. Clone this repository `git clone git@github.com:jaedb/Iris.git ./` to your local system
-3. Install [Node.js and NPM](https://docs.npmjs.com/getting-started/installing-node)
-4. Install all dependencies `npm install`
-5. Compile Iris `npm run build:dev` (and `npm run build:prod` for final minified code). You can watch for file changes by running `npm run watch:dev` instead to auto-build (you then just need to refresh the browser to load recompiled code).
+3. Activate the correct version of node with `nvm use` (install node if required).
+4. Install all dependencies `yarn install`
+5. Run Webpack hot reload with `yarn start`. Or run a one-off compile with `yarn build`.
 6. Install Iris in develop mode `python ./setup.py develop`
 7. Run Mopidy `mopidy`
 
